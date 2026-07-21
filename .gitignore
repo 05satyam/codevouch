@@ -1,0 +1,20 @@
+# Virtual environments
+.venv/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Python packaging/build artifacts
+*.egg-info/
+build/
+dist/
+
+# Local CodeVouch reports
+codevouch-report.json

@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codevouch.dev/schemas/codevouch-contract.schema.json",
+  "title": "CodeVouch Change Contract",
+  "type": "object",
+  "required": [
+    "task",
+    "expected_behaviors",
+    "invariants",
+    "scope",
+    "required_evidence",
+    "unresolved_questions"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "task": {
+      "type": "object",
+      "required": ["intent"],
+      "properties": {
+        "id": {"type": "string"},
+        "intent": {"type": "string", "minLength": 1},
+        "source": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "expected_behaviors": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/requirement"}
+    },
+    "invariants": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/requirement"}
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "allowed_paths": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "forbidden_paths": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "max_files_changed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "allow_new_dependencies": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "policies": {
+      "type": "object",
+      "properties": {
+        "forbid_test_deletion": {"type": "boolean"},
+        "forbid_assertion_removal": {"type": "boolean"}
+      },
+      "additionalProperties": true
+    },
+    "gate": {
+      "type": "object",
+      "properties": {
+        "block_on_fail": {"type": "boolean"},
+        "block_on_uncertain": {"type": "boolean"},
+        "require_contract": {"type": "boolean"},
+        "require_run_checks": {"type": "boolean"},
+        "allowed_commands": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      },
+      "additionalProperties": true
+    },
+    "required_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "command", "covers", "direct"],
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string", "minLength": 1},
+          "command": {
+            "oneOf": [
+              {"type": "string", "minLength": 1},
+              {
+                "type": "array",
+                "minItems": 1,
+                "items": {"type": "string", "minLength": 1}
+              }
+            ]
+          },
+          "covers": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "direct": {"type": "boolean"},
+          "required": {"type": "boolean"},
+          "timeout": {"type": "integer", "minimum": 1}
+        },
+        "additionalProperties": true
+      }
+    },
+    "unresolved_questions": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "$defs": {
+    "requirement": {
+      "type": "object",
+      "required": ["id", "statement", "authority"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "statement": {"type": "string", "minLength": 1},
+        "authority": {
+          "type": "object",
+          "required": ["level", "source"],
+          "properties": {
+            "level": {
+              "enum": [
+                "confirmed",
+                "repository-derived",
+                "inferred",
+                "unresolved"
+              ]
+            },
+            "source": {"type": "string"}
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

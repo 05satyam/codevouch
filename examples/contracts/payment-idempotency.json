@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "task": {
+    "id": "PAY-184",
+    "intent": "Add idempotency support to payment creation",
+    "source": "Example acceptance criteria"
+  },
+  "expected_behaviors": [
+    {
+      "id": "B1",
+      "statement": "Repeated requests with the same key return the original payment",
+      "authority": {
+        "level": "confirmed",
+        "source": "PAY-184 acceptance criterion 1"
+      }
+    },
+    {
+      "id": "B2",
+      "statement": "Concurrent duplicate requests create only one payment",
+      "authority": {
+        "level": "confirmed",
+        "source": "PAY-184 acceptance criterion 2"
+      }
+    }
+  ],
+  "invariants": [
+    {
+      "id": "I1",
+      "statement": "Requests without an idempotency key behave unchanged",
+      "authority": {
+        "level": "confirmed",
+        "source": "API compatibility requirement"
+      }
+    }
+  ],
+  "scope": {
+    "allowed_paths": [
+      "payments/**",
+      "tests/payments/**"
+    ],
+    "forbidden_paths": [
+      "notifications/**"
+    ],
+    "max_files_changed": 8,
+    "allow_new_dependencies": false
+  },
+  "policies": {
+    "forbid_test_deletion": true,
+    "forbid_assertion_removal": false
+  },
+  "required_evidence": [
+    {
+      "id": "E1",
+      "name": "sequential idempotency test",
+      "command": [
+        "pytest",
+        "-q",
+        "tests/payments/test_idempotency.py::test_repeated_key_returns_original"
+      ],
+      "covers": [
+        "B1"
+      ],
+      "direct": true,
+      "required": true
+    },
+    {
+      "id": "E2",
+      "name": "concurrent idempotency test",
+      "command": [
+        "pytest",
+        "-q",
+        "tests/payments/test_idempotency.py::test_concurrent_duplicates_create_once"
+      ],
+      "covers": [
+        "B2"
+      ],
+      "direct": true,
+      "required": true
+    },
+    {
+      "id": "E3",
+      "name": "payment compatibility tests",
+      "command": [
+        "pytest",
+        "-q",
+        "tests/payments/test_create.py"
+      ],
+      "covers": [
+        "I1"
+      ],
+      "direct": true,
+      "required": true
+    }
+  ],
+  "unresolved_questions": []
+}

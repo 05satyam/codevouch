@@ -1,0 +1,3 @@
+interface:
+  display_name: "CodeVouch"
+  short_description: "Verify code changes against task contracts and evidence"

@@ -1,0 +1,24 @@
+name: Bug report
+description: Report incorrect CodeVouch behavior or a false result
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Include the expected and actual verdict.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction
+      description: Include a minimal repository, contract, command, or report when possible.
+    validations:
+      required: true
+  - type: textarea
+    id: risk
+    attributes:
+      label: False-positive or false-negative impact
+      description: Explain whether CodeVouch blocked a safe change or passed an unsafe one.

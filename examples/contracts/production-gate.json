@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "task": {
+    "id": "TASK-123",
+    "intent": "Describe the observable behavior this change should introduce",
+    "source": "Issue, ticket, specification, or user request"
+  },
+  "expected_behaviors": [
+    {
+      "id": "B1",
+      "statement": "Describe one confirmed behavior that must be proven",
+      "authority": {
+        "level": "confirmed",
+        "source": "Acceptance criterion"
+      }
+    }
+  ],
+  "invariants": [
+    {
+      "id": "I1",
+      "statement": "Describe one behavior, API, permission, or schema guarantee that must remain unchanged",
+      "authority": {
+        "level": "confirmed",
+        "source": "Compatibility or safety requirement"
+      }
+    }
+  ],
+  "scope": {
+    "allowed_paths": ["src/**", "tests/**"],
+    "forbidden_paths": [],
+    "max_files_changed": 12,
+    "allow_new_dependencies": false
+  },
+  "policies": {
+    "forbid_test_deletion": true,
+    "forbid_assertion_removal": true
+  },
+  "gate": {
+    "block_on_fail": true,
+    "block_on_uncertain": true,
+    "require_contract": true,
+    "require_run_checks": true,
+    "allowed_commands": ["pytest", "ruff"]
+  },
+  "required_evidence": [
+    {
+      "id": "E1",
+      "name": "targeted behavior tests",
+      "command": ["pytest", "-q", "tests"],
+      "covers": ["B1", "I1"],
+      "direct": true,
+      "required": true
+    },
+    {
+      "id": "E2",
+      "name": "lint",
+      "command": ["ruff", "check", "src", "tests"],
+      "covers": [],
+      "direct": false,
+      "required": true
+    }
+  ],
+  "unresolved_questions": []
+}
